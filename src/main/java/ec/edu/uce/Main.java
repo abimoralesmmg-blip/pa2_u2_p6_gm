@@ -1,4 +1,4 @@
-package uce.edu.ec;
+package ec.edu.uce;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
