@@ -2,7 +2,6 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
-import io.quarkus.Generated;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

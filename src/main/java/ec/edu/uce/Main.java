@@ -2,7 +2,9 @@ package ec.edu.uce;
 
 import java.time.LocalDate;
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -19,10 +21,13 @@ public class Main {
 
         @Inject
         private EstudianteService service;
+
+        @Inject
+        private ProfesorService profservice;
         
         @Override
         public int run(String... args) {
-            
+                                      // taller 15
             // 1. CREAR
             Estudiante estudiante = new Estudiante();
             estudiante.setNombre("Erika");
@@ -57,6 +62,65 @@ public class Main {
             this.service.eliminar(1);
             System.out.println("   Estudiante eliminado correctamente de la base de datos.");
 
+
+           
+            //                   Deber 6
+            
+
+            // 1. Crear
+            Profesor prof = new Profesor();
+            prof.setNombre("Alexandra");
+            prof.setApellido("Morales");
+            prof.setMateria("Historia");
+            prof.setFechaNacimiento(LocalDate.of(1996, 9, 9));
+            prof.setGenero("F");
+
+            this.profservice.guardar(prof);
+            System.out.println("Profesor guardado con éxito.");
+
+                       
+
+            int id = prof.getId(); 
+
+
+            // 2. Buscar
+            System.out.println("Intentando buscar profesor con ID: " + id);
+            Profesor profBusqueda = this.profservice.buscar(id);
+
+            if (profBusqueda != null) {
+                System.out.println("Se encontró el profesor con el id: " + profBusqueda.getId() 
+                                    + "\nCon el nombre: " + profBusqueda.getNombre() + " " + profBusqueda.getApellido());
+            } else {
+                
+                System.out.println("No se encontró el profesor con el id: " + id); 
+            }
+
+
+            // 3. Actualizar
+            System.out.println("Actualizando profesor con ID: " + id);
+            Profesor profActualizado = this.profservice.buscar(id);
+
+            if (profActualizado != null) {
+                profActualizado.setMateria("Matemáticas");
+                this.profservice.actualizar(profActualizado);
+                System.out.println(" Profesor actualizado correctamente en la base de datos.");
+            } else {
+               
+                System.out.println("No se pudo actualizar. No se encontró el profesor con el id: " + id);
+            }
+
+            // 4. Eliminar 
+            Profesor profEliminado = this.profservice.buscar(id);
+
+            if (profEliminado != null) {
+                
+                System.out.println("Eliminando profesor con ID: " + profEliminado.getId());
+                this.profservice.eliminar(profEliminado.getId());
+                System.out.println("   Profesor eliminado correctamente de la base de datos.");
+            } else {
+                
+                System.out.println("No se pudo eliminar. No se encontró el profesor con el id: " + id);
+            }
             
             return 0;
         }

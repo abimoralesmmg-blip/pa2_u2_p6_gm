@@ -3,8 +3,7 @@ package ec.edu.uce.application.service;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject; // IMPORTACIÓN QUE FALTA
-import jakarta.transaction.Transactional; // IMPORTACIÓN QUE FALTA
+import jakarta.inject.Inject; 
 
 @ApplicationScoped
 
