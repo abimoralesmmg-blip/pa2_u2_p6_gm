@@ -35,6 +35,11 @@ public class Profesor {
     @Column(name = "prof_genero")
     private String genero;
 
+    @Column(name = "prof_sueldo")
+    private Double sueldo ;
+
+    @Column(name = "prof_pasatiempo")
+    private String pasatiempo ;
 
     //setters y getters
     public Integer getId() {
@@ -84,6 +89,36 @@ public class Profesor {
     public void setGenero(String genero) {
         this.genero = genero;
     }
+
+    public Double getSueldo() {
+        return sueldo;
+    }
+
+    public void setSueldo(Double sueldo) {
+        this.sueldo = sueldo;
+    }
+
+    public String getPasatiempo() {
+        return pasatiempo;
+    }
+
+    public void setPasatiempo(String pasatiempo) {
+        this.pasatiempo = pasatiempo;
+    }
+
+
+
+
+    
+    @Override
+    public String toString() {
+        return "Profesor [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", materia=" + materia
+                + ", fechaNacimiento=" + fechaNacimiento + ", genero=" + genero + ", sueldo=" + sueldo + "]";
+    }
+
+    
+    
+    
 
 
     

@@ -1,6 +1,7 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
@@ -31,73 +32,130 @@ public class Main {
         public int run(String... args) {
                                       
             // 1. CREAR
-            Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Erika");
-            estudiante.setApellido("Molina");
-            estudiante.setFechaNacimiento(LocalDate.of(2000, 5, 8));
-            estudiante.setGenero("F"); 
-            estudiante.setCedula("123456789");
-            
-            this.service.guardar(estudiante);
-            System.out.println("Estudiante guardado con éxito.");
+           Profesor prof = new Profesor();
+            prof.setNombre("Erika");
+            prof.setApellido("Morales");
+            prof.setMateria("Historia");
+            prof.setFechaNacimiento(LocalDate.of(1996, 4, 10));
+            prof.setGenero("F");
+            prof.setSueldo(1000.0);
+            prof.setPasatiempo("Dibujar");
 
-            
-
-            // taller 16
-
-           
-            Estudiante est = new Estudiante();
-            est.setNombre("Yoko"); 
-            est.setApellido("Molina"); 
-            est.setFechaNacimiento(LocalDate.of(2000, 5, 8)); 
-            est.setGenero("F"); 
-            est.setCedula("175545");
-            
-            this.service.guardar(est);
-            System.out.println("Estudiante guardado con éxito.");
-
-             Estudiante est1 = new Estudiante();
-            est1.setNombre("Abigail"); 
-            est1.setApellido("Zambrano"); 
-            est1.setFechaNacimiento(LocalDate.of(2009, 5, 8)); 
-            est1.setGenero("M"); 
-            est1.setCedula("175545");
-            
-            this.service.guardar(est1);
-            System.out.println("Estudiante guardado con éxito.");
-
-            
-            Estudiante estu = new Estudiante();
-            estu.setNombre("David"); 
-            estu.setApellido("Herrera"); 
-            estu.setFechaNacimiento(LocalDate.of(2003, 5, 8)); 
-            estu.setGenero("M"); 
-            estu.setCedula("4848448");
-            
-            this.service.guardar(estu);
-            
-            System.out.println("Estudiante guardado con éxito.");
+            this.profservice.guardar(prof);
+            System.out.println("Profesor guardado con éxito.");
 
 
-            //buscando todos los estu
-            System.out.println("Buscando todos los estudiantes...");
+            Profesor prof1 = new Profesor();
+            prof1.setNombre("Maria");
+            prof1.setApellido("Torres");
+            prof1.setMateria("Programacion");
+            prof1.setFechaNacimiento(LocalDate.of(1986, 9, 9));
+            prof1.setGenero("F");
+            prof1.setSueldo(3000.0);
+            prof1.setPasatiempo("Leer");
 
-            List<Estudiante> estudiantes = this.service.buscarTodos();
-            for (Estudiante es : estudiantes) {
-                System.out.println("Estudiante: " + es.getNombre() + " " + es.getApellido());
+            this.profservice.guardar(prof1);
+            System.out.println("Profesor guardado con éxito.");
+
+             Profesor prof2 = new Profesor();
+            prof2.setNombre("Pablo");
+            prof2.setApellido("Montalvo");
+            prof2.setMateria("REDES");
+            prof2.setFechaNacimiento(LocalDate.of(1976, 1, 14));
+            prof2.setGenero("M");
+            prof2.setSueldo(2000.0);
+            prof2.setPasatiempo("Leer");
+
+            this.profservice.guardar(prof2);
+            System.out.println("Profesor guardado con éxito.");
+
+            Profesor prof3 = new Profesor();
+            prof3.setNombre("Guillermo");
+            prof3.setApellido("Molina");
+            prof3.setMateria("redes");
+            prof3.setFechaNacimiento(LocalDate.of(1966, 7, 20));
+            prof3.setGenero("M");
+            prof3.setSueldo(1500.0);
+            prof3.setPasatiempo("correr");
+
+            this.profservice.guardar(prof3);
+            System.out.println("Profesor guardado con éxito.");
+
+
+
+            // buscar por apellido y LIKE
+
+            String apellidoABusacar = "Mo";
+            System.out.println("Buscando Profesor por apellido q empieza con ..."+apellidoABusacar);
+            List<Profesor> profesor = this.profservice.buscarApellidoPorLike(apellidoABusacar);
+            for (Profesor profesor2 : profesor) {
+                System.out.println(profesor2);
             }
 
-            //buscar por nombre
-            System.out.println("Buscando todos los estudiantes por nombre...");
-            List <Estudiante> estudiantes2 = this.service.consultarPorNombre("Erika");
-            for (Estudiante es : estudiantes2) {
-                System.out.println("Estudiante: " + es.getNombre() + " " + es.getApellido());
+            // buscar por materia 
+            System.out.println("Buscando Profesor por materia ");
+            List <Profesor> profesor1 = this.profservice.buscarPorMateria("RedeS");
+            for (Profesor profe : profesor1){
+                System.out.println(profe);
             }
-            // buscar por cedula
-            System.out.println("Buscando todos los estudiantes por cedula...");
-            Estudiante estudiantes3 = this.service.seleccionaPorCedula("175545");
-            System.out.println("Estudiante: " + estudiantes3.getNombre() + " " + estudiantes3.getApellido());
-            return 0;
+
+            // buscar por fecha de nacimiento profesores mas jovenes 
+            System.out.println("Buscando Profesor por fecha de nacimiento ");
+            List <Profesor> profesor2 = this.profservice.buscarPorNacimientoDespuesDe(LocalDate.of(1990, 1, 1));
+            for (Profesor profe : profesor2){
+                System.out.println(profe);
+            }
+
+            // buscar por materia y genero 
+            System.out.println("Buscando Profesor por materia y genero ");
+            List <Profesor> profesor3 = this.profservice.buscarPorGeneroYMateria("M", "Redes");
+            for (Profesor profe : profesor3){
+                System.out.println(profe);
+            }
+
+            // buscar pasatiempo leer y dibujar
+
+            System.out.println("Buscando Profesor por pasatiempo ");
+            List <String> pasatiempos = Arrays.asList("Leer", "Dibujar");
+            List <Profesor> profesor4 = this.profservice.buscarPorPasatiempo(pasatiempos);
+            for (Profesor profe : profesor4){
+                System.out.println(profe);
+            }
+
+            // buscar todos ordenados
+            System.out.println("Buscando Profesor Todos ordenados ");
+            List <Profesor> profesor5 = this.profservice.buscarTodosOrdenados();
+            for (Profesor profe : profesor5){
+                System.out.println(profe);
+            }
+
+            // contar cuantos profesores femeninos hay 
+
+            System.out.println("Buscando cuantos profesores hay de genero femenino ");
+            Long profesor6 = this.profservice.contarPorGenero("F");
+            System.out.println(profesor6);
+
+            // buscar por rango de sueldo entre 1000 y 2000
+
+            System.out.println("Buscando Profesor por rango de sueldo entre 1000 y 2000 ");
+            List <Profesor> profesor7 = this.profservice.buscarPorRangoDeSueldo(1000.0, 2000.0);
+            for (Profesor profe : profesor7){
+                System.out.println(profe);
+            }
+
+            // buscar con el mayor sueldo al promedio 
+
+            System.out.println("Buscando Profesor con el mayor sueldo ");
+            List <Profesor> profesor8 = this.profservice.buscarSueldosMayoresAlPromedio();
+            System.out.println(profesor8);
+
+
+            // buscar el sueldo maximo
+
+            System.out.println("Buscando Profesor con el mayor sueldo ");
+            Double profesor9 = this.profservice.buscarSueldoMaximo();
+            System.out.println(profesor9);
+             return 0;
         }
     }
 }
