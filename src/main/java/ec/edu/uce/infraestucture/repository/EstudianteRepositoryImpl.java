@@ -1,11 +1,13 @@
 package ec.edu.uce.infraestucture.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -13,6 +15,7 @@ import jakarta.transaction.Transactional;
 @Transactional
 public class EstudianteRepositoryImpl implements EstudianteRepository {
 
+   
     // Principal gestor q gestiona e implementa url (CRUD) de la base de datos
     @Inject
     private EntityManager em;
@@ -40,4 +43,27 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         // Primero buscamos el estudiante que queremos borrar
         this.em.remove(this.seleccionarPorId(id));
     }
+//1.Query
+    // 1.1 TypedQuery
+    @Override
+    public List<Estudiante> seleccionarTodos() {
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e", Estudiante.class);
+        return miQuery.getResultList();
+
+       }
+
+       @Override
+       public List<Estudiante> seleccionarPorNombre(String nombre) {
+        // debemos trabajar con el atributo y cuando hacemos la consulta : porq viene un atributo o lo q vamos a buscar 
+           TypedQuery<Estudiante> miQuery= this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1", Estudiante.class);
+           miQuery.setParameter("nombre1", nombre);
+           return miQuery.getResultList();
+       }
+
+       @Override
+       public Estudiante seleccionarPorCedula(String cedula) {
+           TypedQuery<Estudiante> miQuery= this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula1", Estudiante.class);
+           miQuery.setParameter("cedula1", cedula);
+           return miQuery.getResultList().getLast();
+       }
 }

@@ -1,6 +1,8 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.List;
+
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.domain.model.Estudiante;
@@ -27,101 +29,74 @@ public class Main {
         
         @Override
         public int run(String... args) {
-                                      // taller 15
+                                      
             // 1. CREAR
             Estudiante estudiante = new Estudiante();
             estudiante.setNombre("Erika");
             estudiante.setApellido("Molina");
             estudiante.setFechaNacimiento(LocalDate.of(2000, 5, 8));
             estudiante.setGenero("F"); 
+            estudiante.setCedula("123456789");
             
             this.service.guardar(estudiante);
             System.out.println("Estudiante guardado con éxito.");
 
             
 
-                        
-            // 2. BUSCAR 
-            System.out.println(" Intentando buscar estudiante con ID: " + 1);
-            Estudiante estudianteBusqueda = this.service.buscar(1);
-            
-            if (estudianteBusqueda != null) {
-                System.out.println("   Encontrado exitosamente: " + estudianteBusqueda.getNombre() + " " + estudianteBusqueda.getApellido());
-                
-                // 3. ACTUALIZAR 
-                System.out.println("Actualizando nombre de 'Eri' a 'Erika'...");
-                estudianteBusqueda.setNombre("Genessis"); 
-                this.service.actualizar(estudianteBusqueda);
-                System.out.println("   Nombre actualizado en la base de datos.");
-            } else {
-                System.out.println("   No se encontró ningún estudiante con el ID: " + 1);
-            }
-
-            // 4. ELIMINAR
-            System.out.println("Eliminando estudiante con ID: " + "1" + "...");
-            this.service.eliminar(1);
-            System.out.println("   Estudiante eliminado correctamente de la base de datos.");
-
+            // taller 16
 
            
-            //                   Deber 6
+            Estudiante est = new Estudiante();
+            est.setNombre("Yoko"); 
+            est.setApellido("Molina"); 
+            est.setFechaNacimiento(LocalDate.of(2000, 5, 8)); 
+            est.setGenero("F"); 
+            est.setCedula("175545");
             
+            this.service.guardar(est);
+            System.out.println("Estudiante guardado con éxito.");
 
-            // 1. Crear
-            Profesor prof = new Profesor();
-            prof.setNombre("Alexandra");
-            prof.setApellido("Morales");
-            prof.setMateria("Historia");
-            prof.setFechaNacimiento(LocalDate.of(1996, 9, 9));
-            prof.setGenero("F");
-
-            this.profservice.guardar(prof);
-            System.out.println("Profesor guardado con éxito.");
-
-                       
-
-            int id = prof.getId(); 
-
-
-            // 2. Buscar
-            System.out.println("Intentando buscar profesor con ID: " + id);
-            Profesor profBusqueda = this.profservice.buscar(id);
-
-            if (profBusqueda != null) {
-                System.out.println("Se encontró el profesor con el id: " + profBusqueda.getId() 
-                                    + "\nCon el nombre: " + profBusqueda.getNombre() + " " + profBusqueda.getApellido());
-            } else {
-                
-                System.out.println("No se encontró el profesor con el id: " + id); 
-            }
-
-
-            // 3. Actualizar
-            System.out.println("Actualizando profesor con ID: " + id);
-            Profesor profActualizado = this.profservice.buscar(id);
-
-            if (profActualizado != null) {
-                profActualizado.setMateria("Matemáticas");
-                this.profservice.actualizar(profActualizado);
-                System.out.println(" Profesor actualizado correctamente en la base de datos.");
-            } else {
-               
-                System.out.println("No se pudo actualizar. No se encontró el profesor con el id: " + id);
-            }
-
-            // 4. Eliminar 
-            Profesor profEliminado = this.profservice.buscar(id);
-
-            if (profEliminado != null) {
-                
-                System.out.println("Eliminando profesor con ID: " + profEliminado.getId());
-                this.profservice.eliminar(profEliminado.getId());
-                System.out.println("   Profesor eliminado correctamente de la base de datos.");
-            } else {
-                
-                System.out.println("No se pudo eliminar. No se encontró el profesor con el id: " + id);
-            }
+             Estudiante est1 = new Estudiante();
+            est1.setNombre("Abigail"); 
+            est1.setApellido("Zambrano"); 
+            est1.setFechaNacimiento(LocalDate.of(2009, 5, 8)); 
+            est1.setGenero("M"); 
+            est1.setCedula("175545");
             
+            this.service.guardar(est1);
+            System.out.println("Estudiante guardado con éxito.");
+
+            
+            Estudiante estu = new Estudiante();
+            estu.setNombre("David"); 
+            estu.setApellido("Herrera"); 
+            estu.setFechaNacimiento(LocalDate.of(2003, 5, 8)); 
+            estu.setGenero("M"); 
+            estu.setCedula("4848448");
+            
+            this.service.guardar(estu);
+            
+            System.out.println("Estudiante guardado con éxito.");
+
+
+            //buscando todos los estu
+            System.out.println("Buscando todos los estudiantes...");
+
+            List<Estudiante> estudiantes = this.service.buscarTodos();
+            for (Estudiante es : estudiantes) {
+                System.out.println("Estudiante: " + es.getNombre() + " " + es.getApellido());
+            }
+
+            //buscar por nombre
+            System.out.println("Buscando todos los estudiantes por nombre...");
+            List <Estudiante> estudiantes2 = this.service.consultarPorNombre("Erika");
+            for (Estudiante es : estudiantes2) {
+                System.out.println("Estudiante: " + es.getNombre() + " " + es.getApellido());
+            }
+            // buscar por cedula
+            System.out.println("Buscando todos los estudiantes por cedula...");
+            Estudiante estudiantes3 = this.service.seleccionaPorCedula("175545");
+            System.out.println("Estudiante: " + estudiantes3.getNombre() + " " + estudiantes3.getApellido());
             return 0;
         }
     }
