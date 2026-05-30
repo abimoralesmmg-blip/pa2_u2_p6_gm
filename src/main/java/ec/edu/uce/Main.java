@@ -48,6 +48,55 @@ public class Main {
             estudiante2.setFechaNacimiento(LocalDate.of(2010, 05, 12));
             service.guardar(estudiante2);
 
+             Profesor prof = new Profesor();
+            prof.setNombre("Erika");
+            prof.setApellido("Morales");
+            prof.setMateria("Historia");
+            prof.setFechaNacimiento(LocalDate.of(1996, 4, 10));
+            prof.setGenero("F");
+            prof.setSueldo(1000.0);
+            prof.setPasatiempo("Dibujar");
+
+            this.profservice.guardar(prof);
+            System.out.println("Profesor guardado con éxito.");
+
+
+            Profesor prof1 = new Profesor();
+            prof1.setNombre("Maria");
+            prof1.setApellido("Torres");
+            prof1.setMateria("Programacion");
+            prof1.setFechaNacimiento(LocalDate.of(1986, 9, 9));
+            prof1.setGenero("F");
+            prof1.setSueldo(3000.0);
+            prof1.setPasatiempo("Leer");
+
+            this.profservice.guardar(prof1);
+            System.out.println("Profesor guardado con éxito.");
+
+             Profesor prof2 = new Profesor();
+            prof2.setNombre("Pablo");
+            prof2.setApellido("Montalvo");
+            prof2.setMateria("REDES");
+            prof2.setFechaNacimiento(LocalDate.of(1976, 1, 14));
+            prof2.setGenero("M");
+            prof2.setSueldo(2000.0);
+            prof2.setPasatiempo("Leer");
+
+            this.profservice.guardar(prof2);
+            System.out.println("Profesor guardado con éxito.");
+
+            Profesor prof3 = new Profesor();
+            prof3.setNombre("Guillermo");
+            prof3.setApellido("Guillermo");
+            prof3.setMateria("redes");
+            prof3.setFechaNacimiento(LocalDate.of(1966, 7, 20));
+            prof3.setGenero("M");
+            prof3.setSueldo(2000.0);
+            prof3.setPasatiempo("correr");
+
+            this.profservice.guardar(prof3);
+            System.out.println("Profesor guardado con éxito.");
+
 
 
             System.out.println("Buscar por genero M");
@@ -85,6 +134,22 @@ public class Main {
             for (Estudiante es : nativo) {
                 System.out.println(es);
             }
+
+            System.out.println("\n Buscar por Materia (Programacion)");
+            List<Profesor> nativo1 = profservice.buscarPorMateriaNative("Programacion");
+            for(Profesor p : nativo1) System.out.println(p);
+
+            System.out.println("\n Nacidos después de 1980 ");
+            List<Profesor> nativo2 = profservice.buscarPorNacimientoDespuesDeNative(LocalDate.of(1980, 1, 1));
+            for(Profesor p : nativo2) System.out.println(p);
+
+            System.out.println("\n Rango de sueldo (1500 a 2500)");
+            List<Profesor> nativo3 = profservice.buscarPorRangoDeSueldoNative(1500.0, 2500.0);
+            for(Profesor p : nativo3) System.out.println(p);
+
+            System.out.println("\n Genero M y Materia redes");
+            List<Profesor> nativo4 = profservice.buscarPorGeneroYMateriaNative("M", "redes");
+            for(Profesor p : nativo4) System.out.println(p);
 
             
              return 0;

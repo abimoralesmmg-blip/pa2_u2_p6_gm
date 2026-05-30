@@ -71,4 +71,20 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarSueldoMaximo();
     }
 
+    public List<Profesor> buscarPorMateriaNative(String materia) {
+        return this.profesorRepository.seleccionarPorMateriaNative(materia);
+    }
+
+    public List<Profesor> buscarPorNacimientoDespuesDeNative(LocalDate fecha) {
+        return this.profesorRepository.seleccionarPorNacimientoDespuesDeNative(fecha);
+    }
+
+    public List<Profesor> buscarPorRangoDeSueldoNative(Double min, Double max) {
+        return this.profesorRepository.seleccionarPorRangoDeSueldoNative(min, max);
+    }
+
+    public List<Profesor> buscarPorGeneroYMateriaNative(String genero, String materia) {
+        return this.profesorRepository.seleccionarPorGeneroYMateriaNative(genero, materia);
+    }
+
 }

@@ -22,4 +22,10 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorRangoDeSueldo(Double sueldoMin, Double sueldoMax);
     public List<Profesor> seleccionarSueldosMayoresAlPromedio();
     public Double seleccionarSueldoMaximo();
+
+    // nativeQuery 
+public List<Profesor> seleccionarPorMateriaNative(String materia);
+public List<Profesor> seleccionarPorNacimientoDespuesDeNative(LocalDate fechaNacimiento);
+public List<Profesor> seleccionarPorRangoDeSueldoNative(Double sueldoMin, Double sueldoMax);
+public List<Profesor> seleccionarPorGeneroYMateriaNative(String genero, String materia); 
 }

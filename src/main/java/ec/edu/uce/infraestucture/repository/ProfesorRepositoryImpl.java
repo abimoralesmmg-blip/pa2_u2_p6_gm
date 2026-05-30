@@ -121,7 +121,41 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
       return miQuery.getSingleResult();
   }
 
-    
+    //native
+    @Override
+  public List<Profesor> seleccionarPorMateriaNative(String materia) {
+      jakarta.persistence.Query myQuery = this.em.createNativeQuery(
+          "SELECT * FROM profesor WHERE LOWER(prof_materia) = LOWER(:materiaParam)", Profesor.class);
+      myQuery.setParameter("materiaParam", materia);
+      return myQuery.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorNacimientoDespuesDeNative(LocalDate fechaNacimiento) {
+      jakarta.persistence.Query myQuery = this.em.createNativeQuery(
+          "SELECT * FROM profesor WHERE prof_fecha_nacimiento > :fechaParam", Profesor.class);
+      myQuery.setParameter("fechaParam", fechaNacimiento);
+      return myQuery.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorRangoDeSueldoNative(Double sueldoMin, Double sueldoMax) {
+      jakarta.persistence.Query myQuery = this.em.createNativeQuery(
+          "SELECT * FROM profesor WHERE prof_sueldo BETWEEN :min AND :max", Profesor.class);
+      myQuery.setParameter("min", sueldoMin);
+      myQuery.setParameter("max", sueldoMax);
+      return myQuery.getResultList();
+  }
+
+ 
+  @Override
+  public List<Profesor> seleccionarPorGeneroYMateriaNative(String genero, String materia) {
+      jakarta.persistence.Query myQuery = this.em.createNativeQuery(
+          "SELECT * FROM profesor WHERE prof_genero = :generoParam AND LOWER(prof_materia) = LOWER(:materiaParam)", Profesor.class);
+      myQuery.setParameter("generoParam", genero);
+      myQuery.setParameter("materiaParam", materia);
+      return myQuery.getResultList();
+  }
 
         
 
