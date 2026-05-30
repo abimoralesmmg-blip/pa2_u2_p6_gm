@@ -64,5 +64,9 @@ public class EstudianteService {
         return this.estudianteRepository.contarEstudiantes();
     }
 
+    public List <Estudiante> consultarPorNative(){
+        return this.estudianteRepository.seleccionarTodosNative();
+    }
+
 
 }

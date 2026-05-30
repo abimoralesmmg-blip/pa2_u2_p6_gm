@@ -23,6 +23,9 @@ public interface EstudianteRepository {
     public List <Estudiante> seleccionarPorApellido (String apellido);
     public Long contarEstudiantes();
 
+    // nativequery
+    public List <Estudiante> seleccionarTodosNative ();
+
 
 
 }

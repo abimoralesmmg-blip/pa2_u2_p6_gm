@@ -79,6 +79,13 @@ public class Main {
             System.out.println("Cantidad de estudiantes");
             Long cantidad = service.consultarCantidadEstudiante();
             System.out.println("Cantidad de Estudiantes: " + cantidad);
+
+            System.out.println("Consulta por NativeQuery");
+            List <Estudiante> nativo =service.consultarPorNative();
+            for (Estudiante es : nativo) {
+                System.out.println(es);
+            }
+
             
              return 0;
         }

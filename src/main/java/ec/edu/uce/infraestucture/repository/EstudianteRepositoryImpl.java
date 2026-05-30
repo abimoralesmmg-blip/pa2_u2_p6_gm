@@ -108,6 +108,15 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         return myQuery.getSingleResult();
        }
 
+
+       // nativequery
+       @Override
+       @SuppressWarnings("unchecked")
+       public List<Estudiante> seleccionarTodosNative() {
+       Query myQuery= this.em.createNativeQuery("SELECT * FROM Estudiante",Estudiante.class);
+       return myQuery.getResultList();
+       }
+
        
 
        
