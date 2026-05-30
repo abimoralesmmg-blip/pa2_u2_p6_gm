@@ -49,6 +49,54 @@ public class Main {
             service.guardar(estudiante2);
 
 
+             Profesor prof = new Profesor();
+            prof.setNombre("Erika");
+            prof.setApellido("Morales");
+            prof.setMateria("Historia");
+            prof.setFechaNacimiento(LocalDate.of(1996, 4, 10));
+            prof.setGenero("F");
+            prof.setSueldo(1000.0);
+            prof.setPasatiempo("Dibujar");
+
+            this.profservice.guardar(prof);
+            System.out.println("Profesor guardado con éxito.");
+
+
+            Profesor prof1 = new Profesor();
+            prof1.setNombre("Maria");
+            prof1.setApellido("Torres");
+            prof1.setMateria("Programacion");
+            prof1.setFechaNacimiento(LocalDate.of(1986, 9, 9));
+            prof1.setGenero("F");
+            prof1.setSueldo(3000.0);
+            prof1.setPasatiempo("Leer");
+
+            this.profservice.guardar(prof1);
+            System.out.println("Profesor guardado con éxito.");
+
+             Profesor prof2 = new Profesor();
+            prof2.setNombre("Pablo");
+            prof2.setApellido("Montalvo");
+            prof2.setMateria("REDES");
+            prof2.setFechaNacimiento(LocalDate.of(1976, 1, 14));
+            prof2.setGenero("M");
+            prof2.setSueldo(2000.0);
+            prof2.setPasatiempo("Leer");
+
+            this.profservice.guardar(prof2);
+            System.out.println("Profesor guardado con éxito.");
+
+            Profesor prof3 = new Profesor();
+            prof3.setNombre("Guillermo");
+            prof3.setApellido("Guillermo");
+            prof3.setMateria("redes");
+            prof3.setFechaNacimiento(LocalDate.of(1966, 7, 20));
+            prof3.setGenero("M");
+            prof3.setSueldo(2000.0);
+            prof3.setPasatiempo("correr");
+
+            this.profservice.guardar(prof3);
+            System.out.println("Profesor guardado con éxito.");
 
             System.out.println("Buscar por genero M");
             List<Estudiante> estudiantes = service.consultarPorGenero("M");
@@ -79,6 +127,32 @@ public class Main {
             System.out.println("Cantidad de estudiantes");
             Long cantidad = service.consultarCantidadEstudiante();
             System.out.println("Cantidad de Estudiantes: " + cantidad);
+            
+
+            // deber 8
+
+            System.out.println("Buscar por Apellido Diferente");
+            List<Profesor> profe1= profservice.buscarPorApellidoDiferenteNamed();
+            for(Profesor profe : profe1){
+                System.out.println(profe);
+            }
+
+            System.out.println("Buscar por sin pasatiempo");
+            List<Profesor> profe2= profservice.buscarSinPasatiempo();
+            for(Profesor profe : profe2){
+                System.out.println(profe);
+            }
+
+            System.out.println("Buscar por sueldo mayor sin materia");
+            List<Profesor> profe3 = profservice.buscarMayorSueldoSinMateriaNamed(1000.0, "M", "Historia");
+            for(Profesor profe : profe3){
+                 System.out.println(profe);
+            }
+
+            System.out.println("NominaTotal");
+            Double profe4= profservice.buscarNominaTotalNamed();
+            
+                System.out.println(profe4);
             
              return 0;
         }

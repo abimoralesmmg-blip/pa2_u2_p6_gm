@@ -2,16 +2,25 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
+import jakarta.inject.Named;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "profesor")
+@NamedQueries({
+@NamedQuery(name ="Profesor.buscarPorApellidoDiferente", query="SELECT p FROM Profesor p WHERE p.nombre <> p.apellido"),
+@NamedQuery(name="Profesor.buscarSinPasatiempo",query="SELECT p FROM Profesor p WHERE p.pasatiempo IS NULL"),
+@NamedQuery(name="Profesor.buscarMayorSueldoSinMateria",query="SELECT p FROM Profesor p WHERE p.sueldo >= :sueldo AND p.genero =:genero AND LOWER (p.materia) NOT LIKE LOWER(:materia)"),
+@NamedQuery(name ="Profesor.calcularNominaTotal", query ="SELECT SUM(p.sueldo) FROM Profesor p ")
+})
 public class Profesor {
 
     @Id

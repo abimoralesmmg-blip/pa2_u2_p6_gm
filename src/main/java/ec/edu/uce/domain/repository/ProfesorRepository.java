@@ -22,4 +22,11 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorRangoDeSueldo(Double sueldoMin, Double sueldoMax);
     public List<Profesor> seleccionarSueldosMayoresAlPromedio();
     public Double seleccionarSueldoMaximo();
+
+    // named
+    public List<Profesor> seleccionarPorApellidoDiferenteNamed();
+    public List <Profesor> seleccionarSinPasatiempoNamed();
+    public List <Profesor> seleccionarMayorSueldoSinMateriaNamed( Double sueldo, String genero, String materia);
+    public Double calcularNominaTotalNamed();
+
 }

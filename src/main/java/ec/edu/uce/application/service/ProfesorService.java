@@ -71,4 +71,22 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarSueldoMaximo();
     }
 
+    //namedQuery
+
+    public List <Profesor> buscarPorApellidoDiferenteNamed(){
+        return this.profesorRepository.seleccionarPorApellidoDiferenteNamed();
+    }
+
+    public List <Profesor> buscarSinPasatiempo (){
+        return this.profesorRepository.seleccionarSinPasatiempoNamed();
+    }
+
+    public List<Profesor> buscarMayorSueldoSinMateriaNamed(Double sueldo, String genero, String materia){
+        return this.profesorRepository.seleccionarMayorSueldoSinMateriaNamed(sueldo, genero, materia);
+    }
+
+    public Double buscarNominaTotalNamed(){
+        return this.profesorRepository.calcularNominaTotalNamed();
+    }
+
 }

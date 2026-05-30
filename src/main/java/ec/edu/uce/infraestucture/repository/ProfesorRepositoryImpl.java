@@ -121,6 +121,35 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
       return miQuery.getSingleResult();
   }
 
+
+  //named
+  @Override
+  public List<Profesor> seleccionarPorApellidoDiferenteNamed() {
+    TypedQuery <Profesor> myQuery = this.em.createNamedQuery("Profesor.buscarPorApellidoDiferente", Profesor.class);
+    return myQuery.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarSinPasatiempoNamed() {
+   TypedQuery <Profesor> myQuery = this.em.createNamedQuery("Profesor.buscarSinPasatiempo", Profesor.class);
+    return myQuery.getResultList();
+    }
+
+  @Override
+  public List<Profesor> seleccionarMayorSueldoSinMateriaNamed(Double sueldo, String genero, String materia) {
+    TypedQuery <Profesor> myQuery = this.em.createNamedQuery("Profesor.buscarMayorSueldoSinMateria", Profesor.class);
+    myQuery.setParameter("sueldo", sueldo);
+    myQuery.setParameter("genero", genero);
+    myQuery.setParameter("materia", "%" + materia +"%");
+    return myQuery.getResultList();
+    }
+
+  @Override
+  public Double calcularNominaTotalNamed() {
+    TypedQuery <Double> myQuery = this.em.createNamedQuery("Profesor.calcularNominaTotal", Double.class);
+    return myQuery.getSingleResult();
+  }
+
     
 
         
