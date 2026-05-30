@@ -1,5 +1,6 @@
 package ec.edu.uce.application.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -38,10 +39,30 @@ public class EstudianteService {
         return this.estudianteRepository.seleccionarPorNombre(nombre);
     }
 
-    
-
     public Estudiante seleccionaPorCedula(String cedula) {
         return this.estudianteRepository.seleccionarPorCedula(cedula);
     }
     
+    // namedquery
+    public List <Estudiante> consultarPorGenero(String genero) {
+        return this.estudianteRepository.seleccionarPorGenero(genero);
+    }
+
+     public List <Estudiante> consultarPorGeneroTyped(String genero) {
+        return this.estudianteRepository.seleccionarPorGeneroTyped(genero);
+    }
+
+    public List <Estudiante> consultarPorApellido (String apellido){
+        return this.estudianteRepository.seleccionarPorApellido(apellido);
+    }
+
+    public List<Estudiante> consultarPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFinal) {
+        return this.estudianteRepository.seleccionarPorRangoFechas(fechaInicio, fechaFinal);
+    }
+
+    public Long consultarCantidadEstudiante(){
+        return this.estudianteRepository.contarEstudiantes();
+    }
+
+
 }
