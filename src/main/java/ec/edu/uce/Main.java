@@ -86,7 +86,42 @@ public class Main {
                 System.out.println(es);
             }
 
-            
+            System.out.println("-----Consulta por Criteria-----");
+            List <Estudiante> criteria= service.buscarTodosCriteria();
+            for( Estudiante es : criteria){
+                System.out.println(es);
+            }
+
+            System.out.println("-----Consulta por Criteria por nombre-----");
+            List <Estudiante> criteriaNombre= service.buscarPorNombreCriteria("Erick");
+            for( Estudiante es : criteriaNombre){
+                System.out.println(es);
+            }
+
+
+            System.out.println("-----Consulta por Criteria dinamica solo Nombre-----");
+            List <Estudiante> criteriaDinamica= service.buscarDinamicoCriteria("Erick", null);
+            for( Estudiante es : criteriaDinamica){
+                System.out.println(es);
+            }
+
+            System.out.println("-----Consulta por Criteria dinamica solo apellido-----");
+            List <Estudiante> criteriaDinamica1= service.buscarDinamicoCriteria(null,"Lopez");
+            for( Estudiante es : criteriaDinamica1){
+                System.out.println(es);
+            }
+
+            System.out.println("-----Consulta por Criteria dinamica sin  nada-----");
+            List <Estudiante> criteriaDinamica2= service.buscarDinamicoCriteria(null, null);
+            for( Estudiante es : criteriaDinamica2){
+                System.out.println(es);
+            }
+
+            System.out.println("-----Consulta por Criteria dinamica con nombre y apellido -----");
+            List <Estudiante> criteriaDinamica3= service.buscarDinamicoCriteria("Erick", "Lopez");
+            for( Estudiante es : criteriaDinamica3){
+                System.out.println(es);
+            }
              return 0;
         }
     }

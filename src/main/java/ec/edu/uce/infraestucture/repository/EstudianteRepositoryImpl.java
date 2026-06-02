@@ -1,7 +1,9 @@
 package ec.edu.uce.infraestucture.repository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+
 
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
@@ -10,6 +12,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -116,6 +122,74 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
        Query myQuery= this.em.createNativeQuery("SELECT * FROM Estudiante",Estudiante.class);
        return myQuery.getResultList();
        }
+
+      
+
+       // 3.criteria PI Query 
+        @Override
+       public List<Estudiante> seleccionarTodosCriteria() {
+        // crear una instancia de la clase q va ha ser la encargada de esta construccion
+         CriteriaBuilder cb = this.em.getCriteriaBuilder();
+
+        //definimos el tipo q objeto q va ha retornar mi consulta
+         CriteriaQuery <Estudiante> myQuery= cb.createQuery(Estudiante.class);
+
+         //se define las entidades del from
+         Root <Estudiante> root = myQuery.from(Estudiante.class);
+
+         //definimos con q tipo de SQL voy a trabajar este solo va a seleccionar el from de arriba 
+         myQuery.select(root);
+
+
+         // terminamos la construccion de mi query
+
+         // myQuery lo transformamos a un query ejecutable
+         TypedQuery <Estudiante> query= this.em.createQuery(myQuery);
+         return query.getResultList();
+
+       }
+
+        @Override
+        public List<Estudiante> seleccionarPorNombreCriteria(String nombre) {
+            CriteriaBuilder cb = this.em.getCriteriaBuilder();
+            CriteriaQuery <Estudiante> myQuery= cb.createQuery(Estudiante.class);
+            Root<Estudiante> root =myQuery.from(Estudiante.class);
+
+
+            //predicados a partir del constructor
+              // equal q voy a comprar y contra q voy a comprar  ( WHERE e.apellido= 'Molina')
+            Predicate p1 = cb.equal(root.get("nombre"),nombre);
+            myQuery.select(root).where(p1);
+            TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+            return query.getResultList();
+        }
+
+        // consulta con nombre y apellido q se crea dependiendo si nombre es null o apellido null
+        @Override
+        public List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido) {
+            CriteriaBuilder cb = this.em.getCriteriaBuilder();
+            CriteriaQuery <Estudiante> myQuery= cb.createQuery(Estudiante.class);
+            Root<Estudiante> root =myQuery.from(Estudiante.class);
+
+            // debe salir las 2 cosas pero si uno es null solo sale el q esta puesto algo
+
+            List<Predicate> condiciones = new ArrayList<>();
+            if( nombre != null){
+                Predicate p1 =cb.equal(root.get("nombre"),nombre);
+                condiciones.add(p1);
+            }
+            if(apellido != null){
+                Predicate p2 =cb.equal(root.get("apellido"),apellido);
+                condiciones.add(p2);
+            }
+            myQuery.select(root).where(condiciones);
+            TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+            return query.getResultList();
+
+        }
+
+        
+        
 
        
 
