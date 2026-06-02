@@ -71,4 +71,67 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarSueldoMaximo();
     }
 
+    //criteria
+    public List<Profesor> buscarPorGeneroExcluido(String genero){
+        return this.profesorRepository.seleccionarPorGeneroExcluido(genero);
+    }
+
+    public List<Profesor> buscarPorSueldoMayorOIgual (Double sueldoLimite){
+        return this.profesorRepository.seleccionarSueldoMayorOIgual(sueldoLimite);
+    }
+
+    public List <Profesor> buscarPorMateriaYSueldoMenorOIgual(String materia, Double sueldoMax){
+        return this.profesorRepository.seleccionarPorMateriaYSueldoMenorOIgual(materia, sueldoMax);
+    }
+
+    public List <Profesor> buscarApellidoParcial(String apellidoParcial){
+        return this.profesorRepository.seleccionarPorApellidoParcial(apellidoParcial);
+
+    }
+
+    public List<Profesor> buscarPorRangoDeSueldoCriteria(Double min, Double max){
+        return this.profesorRepository.seleccionarPorRangoDeSueldo(min, max);
+    }
+
+    public List<Profesor> buscarPorMateriaOPasatiempo(String materia, String pasatiempo){
+        return this.profesorRepository.seleccionarPorMateriaOPasatiempo(materia, pasatiempo);
+    }
+
+    public List <Profesor> buscarProfesoresDeLaLista(List <String> materias){
+        return this.profesorRepository.seleccionar2Materias(materias);
+    }
+
+    public List <Profesor> buscarPasatiempoNull(){
+        return this.profesorRepository.seleccionarPasatiemporNull();
+    }
+
+    public Long ContarProfes(){
+        return this.profesorRepository.ContarProfes();
+    }
+
+    public Double buscarSumaSueldoPorGenero (){
+        return this.profesorRepository.seleccionarSumaSueldoPorGenero("M");
+    }
+
+    public Double buscarPromedioSueldo(){
+        return this.profesorRepository.seleccionarPromedioSueldo();
+    }
+
+    public Double buscarMaximoSueldo (){
+        return this.profesorRepository.seleccionarMaximoSueldo();
+    }
+
+    // dinamico
+    public List <Profesor> buscarPorTipoFiltro(String valor, int tipo){
+        return this.profesorRepository.seleccionarPorTipoFiltro(valor, tipo);
+    }
+
+     public List <Profesor> buscarPorMateriaCondicionalCriteria(String materiaVerificacion, String valorBuscado){
+        return this.profesorRepository.seleccionarPorMateriaCondicionalCriteria(materiaVerificacion, valorBuscado);
+    }
+
+     public List <Profesor> buscarPorSueldoCondicionalCriteria(Double sueldoControl, String filtroEspecial){
+        return this.profesorRepository.seleccionarPorSueldoCondicionalCriteria(sueldoControl,filtroEspecial);
+    }
+
 }

@@ -3,6 +3,7 @@ package ec.edu.uce.infraestucture.repository;
 
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Profesor;
@@ -11,6 +12,10 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -121,6 +126,237 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
       return miQuery.getSingleResult();
   }
 
+
+  // criteria
+  @Override
+  public List<Profesor> seleccionarPorGeneroExcluido(String genero) {
+
+    CriteriaBuilder cb= this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery= cb.createQuery(Profesor.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    Predicate p1 = cb.notEqual(root.get("genero"),genero);
+    myQuery.select(root).where(p1);
+    TypedQuery <Profesor> query= this.em.createQuery(myQuery);
+    return query.getResultList();
+
+  }
+
+  @Override
+  public List<Profesor> seleccionarSueldoMayorOIgual(Double sueldoLimite) {
+
+    CriteriaBuilder cb= this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    Predicate p1 = cb.greaterThanOrEqualTo(root.get("sueldo").as(Double.class), sueldoLimite);
+    myQuery.select(root).where(p1);
+    TypedQuery<Profesor> query= this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorMateriaYSueldoMenorOIgual(String materia, Double sueldoMax) {
+    CriteriaBuilder cb= this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery= cb.createQuery(Profesor.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    Predicate p1 = cb.equal(cb.lower(root.get("materia")),materia);
+    Predicate p2 = cb.lessThanOrEqualTo(root.get("sueldo").as(Double.class),sueldoMax);
+
+    Predicate fi = cb.and(p1,p2);
+    myQuery.select(root).where(fi);
+    TypedQuery <Profesor> query = this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorApellidoParcial(String apellidoParcial) {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    Predicate p1 = cb.like(cb.lower(root.get("apellido")), apellidoParcial.toLowerCase() +"%");
+    myQuery.select(root).where(p1);
+    TypedQuery <Profesor> query = this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarRangoDeSueldo(Double min, Double max) {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> mQuery = cb.createQuery(Profesor.class);
+    Root <Profesor> root = mQuery.from(Profesor.class);
+
+    Predicate p1 = cb.between(root.get("sueldo"), min, max);
+    mQuery.select(root).where(p1);
+    TypedQuery <Profesor> query = this.em.createQuery(mQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorMateriaOPasatiempo(String materia, String pasatiempo) {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> mQuery= cb.createQuery(Profesor.class);
+    Root<Profesor> root = mQuery.from(Profesor.class);
+
+    Predicate p1 = cb.equal(root.get("materia"),materia);
+    Predicate p2 = cb.equal(root.get("pasatiempo"),pasatiempo);
+    Predicate fi = cb.or(p1,p2);
+
+    mQuery.select(root).where(fi);
+    TypedQuery<Profesor> query= this.em.createQuery(mQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionar2Materias(List<String> materias) {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    Predicate p1= root.get("materia").in(materias);
+    myQuery.select(root).where(p1);
+    TypedQuery <Profesor> query = this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPasatiemporNull() {
+     CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    Predicate p1 = cb.isNull(root.get("pasatiempo"));
+    myQuery.select(root).where(p1);
+    TypedQuery <Profesor> query = this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public Long ContarProfes() {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Long> myQuery = cb.createQuery(Long.class);
+    Root <Profesor> root= myQuery.from(Profesor.class);
+
+    myQuery.select(cb.count(root));
+    TypedQuery<Long> query = this.em.createQuery(myQuery);
+    return query.getSingleResult();
+
+  }
+
+  @Override
+  public Double seleccionarSumaSueldoPorGenero(String genero) {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Double> myQuery = cb.createQuery(Double.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    myQuery.select(cb.sum(root.get("sueldo"))).where(cb.notEqual(root.get("genero"),genero));
+    TypedQuery <Double> query = this.em.createQuery(myQuery);
+    return query.getSingleResult();
+  }
+
+  @Override
+  public Double seleccionarPromedioSueldo() {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Double> myQuery = cb.createQuery(Double.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    myQuery.select(cb.avg(root.get("sueldo")));
+    TypedQuery <Double> query = this.em.createQuery(myQuery);
+    return query.getSingleResult();
+  }
+
+  @Override
+  public Double seleccionarMaximoSueldo() {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Double> myQuery = cb.createQuery(Double.class);
+    Root <Profesor> root = myQuery.from(Profesor.class);
+
+    myQuery.select(cb.max(root.get("sueldo")));
+    TypedQuery< Double> query = this.em.createQuery(myQuery);
+    return query.getSingleResult();
+
+  }
+
+
+  //dinamico
+  @Override
+  public List<Profesor> seleccionarPorTipoFiltro(String valor, int tipoFiltro) {
+    CriteriaBuilder cb= this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root <Profesor> root= myQuery.from(Profesor.class);
+
+    List <Predicate> condi = new ArrayList<>();
+
+    if(tipoFiltro ==1 ){
+        
+        System.out.println("Filtro para materia");
+        Predicate p1 = cb.equal(root.get("materia"), valor);
+        condi.add(p1);
+    } 
+    if( tipoFiltro ==2){
+
+        System.out.println("filtrado por pasatiempo");
+        Predicate p2 = cb.equal(root.get("pasatiempo"),valor);
+        condi.add(p2);
+    }
+
+    myQuery.select(root).where(condi);
+    TypedQuery <Profesor> query= this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorMateriaCondicionalCriteria(String materiaVerificacion, String valorBuscado) {
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root< Profesor> root = myQuery.from(Profesor.class);
+
+    List<Predicate> condi = new ArrayList<>();
+
+    if(materiaVerificacion != null){
+        Predicate p1 = cb.equal(root.get("nombre"),valorBuscado);
+        condi.add(p1);
+    }else{
+        Predicate p2 = cb.equal(root.get("apellido"),valorBuscado);
+        condi.add(p2);
+    }
+
+    myQuery.select(root).where(condi);
+    TypedQuery<Profesor> query = this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  @Override
+  public List<Profesor> seleccionarPorSueldoCondicionalCriteria(Double sueldoControl, String filtroEspecial) {
+
+    CriteriaBuilder cb= this.em.getCriteriaBuilder();
+    CriteriaQuery <Profesor> myQuery = cb.createQuery(Profesor.class);
+    Root<Profesor> root = myQuery.from(Profesor.class);
+
+    List<Predicate> condi= new ArrayList<>();
+
+    if(sueldoControl >2000.0){
+        Predicate p1 = cb.equal(root.get("materia"), filtroEspecial);
+        condi.add(p1);
+    }else {
+        Predicate p2 = cb.equal(root.get("pasatiempo"),filtroEspecial);
+        condi.add(p2);
+    }
+
+    myQuery.select(root).where(condi);
+    TypedQuery <Profesor> query= this.em.createQuery(myQuery);
+    return query.getResultList();
+  }
+
+  
+
+  
+  
+  
+
+  
     
 
         
