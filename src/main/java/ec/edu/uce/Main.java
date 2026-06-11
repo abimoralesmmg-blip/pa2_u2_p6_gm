@@ -1,11 +1,14 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
+import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
@@ -27,11 +30,14 @@ public class Main {
 
         @Inject
         private ProfesorService profservice;
+
+        @Inject
+        private CiudadanoService ciudadanoService;
         
         @Override
         public int run(String... args) {
                                       
-           
+           /*
             Estudiante estudiante1 = new Estudiante();
             estudiante1.setNombre("Erick");
             estudiante1.setApellido("Lopez");
@@ -122,6 +128,13 @@ public class Main {
             for( Estudiante es : criteriaDinamica3){
                 System.out.println(es);
             }
+                */
+
+
+            Ciudadano ciu = new Ciudadano();
+            ciu.setNombre("Genessis Molina");
+            ciu.setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
+            this.ciudadanoService.insertar(ciu);
              return 0;
         }
     }
