@@ -7,8 +7,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -44,7 +46,13 @@ public class Estudiante {
     @Column(name = "estu_cedula")
     private String cedula;
 
+    //relacion 1.1
+    @OneToOne
+    @JoinColumn ( name = "estu_carnet_id")
+    private Carnet carnet;
+
     //set y get
+    
     public Integer getId() {
         return id;
     }
@@ -83,12 +91,22 @@ public class Estudiante {
         this.cedula = cedula;
     }
     
+ public Carnet getCarnet() {
+        return carnet;
+    }
+    public void setCarnet(Carnet carnet) {
+        this.carnet = carnet;
+    }
 
+    
     @Override
     public String toString() {
         return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", fechaNacimiento="
-                + fechaNacimiento + ", genero=" + genero + "]";
+                + fechaNacimiento + ", genero=" + genero + ", cedula=" + cedula + ", carnet=" + carnet + "]";
     }
+
+    
+   
    
 
     

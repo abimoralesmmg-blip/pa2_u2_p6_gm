@@ -18,7 +18,7 @@ public class EmpleadoService {
     private EmpleadoRepository empleadoRepository;
 
     @Inject
-    private CiudadanoRepository ciudadanoRepository;
+    private CiudadanoService ciudadanoService;
 
    //metodos
    @Transactional

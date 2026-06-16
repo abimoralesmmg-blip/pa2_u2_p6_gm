@@ -5,10 +5,12 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
+import ec.edu.uce.application.service.CarnetService;
 import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Carnet;
 import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.domain.model.Estudiante;
@@ -38,11 +40,13 @@ public class Main {
 
         @Inject
         private EmpleadoService empleadoService;
+        @Inject
+        private CarnetService carnetService;
         
         @Override
         public int run(String... args) {
                                       
-           /*
+           
             Estudiante estudiante1 = new Estudiante();
             estudiante1.setNombre("Erick");
             estudiante1.setApellido("Lopez");
@@ -59,118 +63,13 @@ public class Main {
             estudiante2.setFechaNacimiento(LocalDate.of(2010, 05, 12));
             service.guardar(estudiante2);
 
+            Carnet car = new Carnet();
+            car.setCodigoBarras("AB-89");
+            car.setFechaEmision(LocalDate.of(2023, 01,02));
+            this.carnetService.insertar(car);
 
-
-            System.out.println("Buscar por genero M");
-            List<Estudiante> estudiantes = service.consultarPorGenero("M");
-            for (Estudiante estudiante :estudiantes) {
-                System.out.println(estudiante);
-            }
 
             
-            System.out.println("Buscar por genero F");
-            List<Estudiante > estudiantes2 = service.consultarPorGeneroTyped("F");
-            for (Estudiante estudiante :estudiantes2) {
-                System.out.println(estudiante);
-            }
-
-
-            System.out.println("Buscar por Rango fecha");
-            List<Estudiante> estudiante3 = service.consultarPorRangoFecha(LocalDate.of(2010,01,01), LocalDate.of(2020,01,01));
-            for(Estudiante estu: estudiante3){
-                System.out.println(estu);
-            }
-
-            System.out.println("Buscar por Apellido");
-            List<Estudiante> estudiante4 = service.consultarPorNombre("Morales");
-            for (Estudiante es : estudiante4) {
-                System.out.println(es);
-            }
-
-            System.out.println("Cantidad de estudiantes");
-            Long cantidad = service.consultarCantidadEstudiante();
-            System.out.println("Cantidad de Estudiantes: " + cantidad);
-
-            System.out.println("Consulta por NativeQuery");
-            List <Estudiante> nativo =service.consultarPorNative();
-            for (Estudiante es : nativo) {
-                System.out.println(es);
-            }
-
-            System.out.println("-----Consulta por Criteria-----");
-            List <Estudiante> criteria= service.buscarTodosCriteria();
-            for( Estudiante es : criteria){
-                System.out.println(es);
-            }
-
-            System.out.println("-----Consulta por Criteria por nombre-----");
-            List <Estudiante> criteriaNombre= service.buscarPorNombreCriteria("Erick");
-            for( Estudiante es : criteriaNombre){
-                System.out.println(es);
-            }
-
-
-            System.out.println("-----Consulta por Criteria dinamica solo Nombre-----");
-            List <Estudiante> criteriaDinamica= service.buscarDinamicoCriteria("Erick", null);
-            for( Estudiante es : criteriaDinamica){
-                System.out.println(es);
-            }
-
-            System.out.println("-----Consulta por Criteria dinamica solo apellido-----");
-            List <Estudiante> criteriaDinamica1= service.buscarDinamicoCriteria(null,"Lopez");
-            for( Estudiante es : criteriaDinamica1){
-                System.out.println(es);
-            }
-
-            System.out.println("-----Consulta por Criteria dinamica sin  nada-----");
-            List <Estudiante> criteriaDinamica2= service.buscarDinamicoCriteria(null, null);
-            for( Estudiante es : criteriaDinamica2){
-                System.out.println(es);
-            }
-
-            System.out.println("-----Consulta por Criteria dinamica con nombre y apellido -----");
-            List <Estudiante> criteriaDinamica3= service.buscarDinamicoCriteria("Erick", "Lopez");
-            for( Estudiante es : criteriaDinamica3){
-                System.out.println(es);
-            }
-                */
-
-
-            Ciudadano ciu = new Ciudadano();
-            ciu.setNombre("Genessis Molina");
-            ciu.setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
-            this.ciudadanoService.insertar(ciu);
-
-    //empleado forma seteando solo desde empleado         
-            Empleado em = new Empleado();
-            em.setSalario(20000.0); 
-            em.setFechaIngreso(LocalDateTime.of(2020, 8, 4, 14, 30));
-
-            em.setCiudadano(new Ciudadano());
-
-            em.getCiudadano().setNombre("Erika Molina");
-            em.getCiudadano().setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
-
-            this.empleadoService.insertar(em);
-
-            // creamos empleado con el seteado de ciudadano 
- 
-            Ciudadano ci = new Ciudadano();
-            ci.setNombre("Alexandra Morales");
-            ci.setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
-            //this.ciudadanoService.insertar(ci);
-            //ci.setNombre("Erika Molina");
-
-            System.out.println(ci.getId());
-
-            
-
-            Empleado em1= new Empleado();
-            em1.setCiudadano(ci);
-            em1.setSalario(null);
-            em1.setFechaIngreso(LocalDateTime.of(2003, 1, 1, 14, 30));
-            
-            this.empleadoService.insertar(em1);
 
              return 0;
         }
