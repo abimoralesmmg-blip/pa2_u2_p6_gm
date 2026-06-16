@@ -6,7 +6,8 @@ import java.util.List;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject; 
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional; 
 
 @ApplicationScoped
 
@@ -15,6 +16,7 @@ public class EstudianteService {
     @Inject 
     private EstudianteRepository estudianteRepository;
 
+    @Transactional
     public void guardar(Estudiante estudiante) {
         this.estudianteRepository.crear(estudiante);
     }

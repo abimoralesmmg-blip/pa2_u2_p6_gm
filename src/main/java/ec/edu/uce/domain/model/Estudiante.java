@@ -2,6 +2,7 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -47,7 +48,7 @@ public class Estudiante {
     private String cedula;
 
     //relacion 1.1
-    @OneToOne
+    @OneToOne (cascade = CascadeType.ALL)
     @JoinColumn ( name = "estu_carnet_id")
     private Carnet carnet;
 
@@ -98,7 +99,7 @@ public class Estudiante {
         this.carnet = carnet;
     }
 
-    
+
     @Override
     public String toString() {
         return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", fechaNacimiento="
