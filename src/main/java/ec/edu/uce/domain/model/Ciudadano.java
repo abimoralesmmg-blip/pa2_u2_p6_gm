@@ -11,7 +11,7 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = " ciudadano")
+@Table(name = "ciudadano")
 
 public class Ciudadano {
 

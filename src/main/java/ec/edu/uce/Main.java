@@ -6,9 +6,11 @@ import java.util.Arrays;
 import java.util.List;
 
 import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.domain.model.Ciudadano;
+import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
@@ -33,6 +35,9 @@ public class Main {
 
         @Inject
         private CiudadanoService ciudadanoService;
+
+        @Inject
+        private EmpleadoService empleadoService;
         
         @Override
         public int run(String... args) {
@@ -135,6 +140,38 @@ public class Main {
             ciu.setNombre("Genessis Molina");
             ciu.setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
             this.ciudadanoService.insertar(ciu);
+
+    //empleado forma seteando solo desde empleado         
+            Empleado em = new Empleado();
+            em.setSalario(20000.0); 
+            em.setFechaIngreso(LocalDateTime.of(2020, 8, 4, 14, 30));
+
+            em.setCiudadano(new Ciudadano());
+
+            em.getCiudadano().setNombre("Erika Molina");
+            em.getCiudadano().setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
+
+            this.empleadoService.insertar(em);
+
+            // creamos empleado con el seteado de ciudadano 
+ 
+            Ciudadano ci = new Ciudadano();
+            ci.setNombre("Alexandra Morales");
+            ci.setFechayHora(LocalDateTime.of(2003, 1, 1, 14, 30));
+            //this.ciudadanoService.insertar(ci);
+            //ci.setNombre("Erika Molina");
+
+            System.out.println(ci.getId());
+
+            
+
+            Empleado em1= new Empleado();
+            em1.setCiudadano(ci);
+            em1.setSalario(null);
+            em1.setFechaIngreso(LocalDateTime.of(2003, 1, 1, 14, 30));
+            
+            this.empleadoService.insertar(em1);
+
              return 0;
         }
     }
