@@ -33,37 +33,12 @@ public class Main {
 
         
         @Inject
-        private ClienteService clienteService;
+        
         
         @Override
         public int run(String... args) {
                                       
-          
-            // taller 22
-
-            Cliente cl = new Cliente();
-            cl.setCedula("1754028155");
-            cl.setNombre("Genessis Molina");
-            
-
-            Pedido p1= new Pedido();
-            p1.setTotal(Double.valueOf(10));
-            p1.setCliente(cl);
-            p1.setFecha(LocalDate.of(2026, 06, 17));
-
-            Pedido p2= new Pedido();
-            p2.setTotal(Double.valueOf(100));
-            p2.setCliente(cl);
-            p2.setFecha(LocalDate.of(2026, 05, 01));
-
-            List <Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p1);
-            pedidos.add(p2);
-
-
-            cl.setPedidos(pedidos);
-            //insertar
-            this.clienteService.guardar(cl);
+        
 
              return 0;
         }
