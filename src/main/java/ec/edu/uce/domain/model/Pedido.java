@@ -28,6 +28,7 @@ public class Pedido {
     @Column( name = "pedi_fecha")
     private LocalDate fecha;
 
+    
    // la relacion de uno (el nombre generamos la relacion)
    @ManyToOne
    private Cliente cliente;

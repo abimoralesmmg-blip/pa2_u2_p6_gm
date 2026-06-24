@@ -11,7 +11,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -20,25 +20,25 @@ import jakarta.persistence.Table;
 @Table (name = "cuenta_bancaria")
 public class CuentaBancaria {
 
-   @Id
-    @SequenceGenerator(name = "seq_cuenta_generador", sequenceName = "seq_cuenta", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_cuenta_generador")
-    @Column(name = "cuen_id")
+    @Id
+    @SequenceGenerator (name = "seq_cuenta_generador", sequenceName = "seq_cuenta",allocationSize = 1)
+    @GeneratedValue (strategy = GenerationType.SEQUENCE, generator = "seq_cuenta_generador")
+    @Column (name = "cuen_id")
     private Integer id;
 
     @Column(name = "cuen_numero_cuenta")
     private String numeroCuenta;
 
     @Column(name = "cuen_monto")
-    private BigDecimal monto;
+    private BigDecimal saldo;
 
-    // Lado inverso: Apunta a las listas que están en Transferencia
-    @ManyToMany(mappedBy = "cuentasOrigen", fetch = FetchType.EAGER)
-    private List<Transferencia> transferenciasEnviadas = new ArrayList<>();
+    /*
+    @OneToMany (mappedBy = "cuentaOrigen", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List <Transferencia> transferenciaEnviada = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "cuentasDestino", fetch = FetchType.EAGER)
-    private List<Transferencia> transferenciasRecibidas = new ArrayList<>();
-
+    @OneToMany (mappedBy = "cuentaDestino", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List <Transferencia> transferenciaRecibidas = new ArrayList<>();
+*/
     //setters and getters
 
     public Integer getId() {
@@ -57,34 +57,36 @@ public class CuentaBancaria {
         this.numeroCuenta = numeroCuenta;
     }
 
-    public BigDecimal getMonto() {
-        return monto;
+   
+    public BigDecimal getSaldo() {
+        return saldo;
     }
 
-    public void setMonto(BigDecimal monto) {
-        this.monto = monto;
+    public void setSaldo(BigDecimal saldo) {
+        this.saldo = saldo;
     }
 
-    public List<Transferencia> getTransferenciasEnviadas() {
-        return transferenciasEnviadas;
+    /*
+    public List<Transferencia> getTransferenciaEnviada() {
+        return transferenciaEnviada;
     }
 
-    public void setTransferenciasEnviadas(List<Transferencia> transferenciasEnviadas) {
-        this.transferenciasEnviadas = transferenciasEnviadas;
+    public void setTransferenciaEnviada(List<Transferencia> transferenciaEnviada) {
+        this.transferenciaEnviada = transferenciaEnviada;
     }
 
-    public List<Transferencia> getTransferenciasRecibidas() {
-        return transferenciasRecibidas;
+    public List<Transferencia> getTransferenciaRecibidas() {
+        return transferenciaRecibidas;
     }
 
-    public void setTransferenciasRecibidas(List<Transferencia> transferenciasRecibidas) {
-        this.transferenciasRecibidas = transferenciasRecibidas;
-    }
+    public void setTransferenciaRecibidas(List<Transferencia> transferenciaRecibidas) {
+        this.transferenciaRecibidas = transferenciaRecibidas;
+    }*/
 
     // toString
     @Override
     public String toString() {
-        return "CuentaBancaria [id=" + id + ", numeroCuenta=" + numeroCuenta + ", monto=" + monto + "]";
+        return "CuentaBancaria [id=" + id + ", numeroCuenta=" + numeroCuenta + ", monto=" + saldo + "]";
     }
 
     

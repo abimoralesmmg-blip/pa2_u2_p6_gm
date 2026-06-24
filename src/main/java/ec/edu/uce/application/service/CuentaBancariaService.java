@@ -10,7 +10,7 @@ import jakarta.transaction.Transactional;
 @Transactional
 public class CuentaBancariaService {
 
-   @Inject
+    @Inject
     private CuentaRepository cuentaRepository;
 
     public void guardar(CuentaBancaria cuenta) {
@@ -18,10 +18,7 @@ public class CuentaBancariaService {
     }
 
     public CuentaBancaria buscarPorId(Integer id) {
-        return this.cuentaRepository.buscarPorId(id);
+        return this.cuentaRepository.buscarId(id);
     }
-}
-
-    
 
 }

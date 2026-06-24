@@ -57,18 +57,18 @@ public class Main {
             
             CuentaBancaria cuenta1 = new CuentaBancaria();
             cuenta1.setNumeroCuenta("2200113344");
-            cuenta1.setMonto(new BigDecimal("150.00"));
+            cuenta1.setSaldo(new BigDecimal("150.00"));
             this.cuentaService.guardar(cuenta1);
 
             CuentaBancaria cuenta2 = new CuentaBancaria();
             cuenta2.setNumeroCuenta("220011484848");
-            cuenta2.setMonto(new BigDecimal("1700.00"));
+            cuenta2.setSaldo(new BigDecimal("1700.00"));
             this.cuentaService.guardar(cuenta2);
 
-            System.out.println("--- Realizando Transferencia ---");
+            System.out.println("--- Realizando Transferencia");
             try {
                 this.transferenciaService.realizarTransferencia(1, 2, new BigDecimal("150.00"));
-                System.out.println("¡Transferencia exitosa!");
+                System.out.println("Transferencia exitosa");
             } catch (Exception e) {
                 System.out.println("Fallo en transferencia: " + e.getMessage());
             }

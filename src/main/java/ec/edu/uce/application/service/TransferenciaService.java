@@ -14,7 +14,6 @@ import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-
 public class TransferenciaService {
 
     @Inject
@@ -23,7 +22,8 @@ public class TransferenciaService {
     @Inject
     private CuentaRepository cuentaRepository;
 
-    public void realizarTransferencia ( Integer idOrigen, Integer idDestino, BigDecimal monto){
+    public void realizarTransferencia(Integer idOrigen, Integer idDestino, BigDecimal monto) {
+        
         CuentaBancaria origen = this.cuentaRepository.buscarId(idOrigen);
         CuentaBancaria destino = this.cuentaRepository.buscarId(idDestino);
 
@@ -31,32 +31,31 @@ public class TransferenciaService {
             throw new RuntimeException("Error: Una de las cuentas no existe.");
         }
         
-        // compareTo devuelve -1 si el origen es MENOR que el monto
-        if (origen.getMonto().compareTo(monto) < 0) {
-            throw new RuntimeException("Error: Saldo insuficiente en la cuenta origen.");
+        // 1. COMPARAR CON BIGDECIMAL: compareTo devuelve -1 si el origen es MENOR que el monto
+        // (Nota: Si en tu clase le pusiste "getMonto()" en lugar de "getSaldo()", cámbialo aquí)
+        if (origen.getSaldo().compareTo(monto) < 0) {
+            throw new RuntimeException("Error: Saldo insuficiente.");
         }
 
-        // Sumar o restar saldos
-        origen.setMonto(origen.getMonto().subtract(monto));
-        destino.setMonto(destino.getMonto().add(monto));
+        // 2. MATEMÁTICAS CON BIGDECIMAL: Usamos subtract() y add()
+        origen.setSaldo(origen.getSaldo().subtract(monto));
+        destino.setSaldo(destino.getSaldo().add(monto));
 
-        // Creamos la transferencia
+        // 3. Generamos el comprobante
         Transferencia comprobante = new Transferencia();
-        comprobante.setMonto(monto);
+        comprobante.setCuentaOrigen(origen);
+        comprobante.setCuentaDestino(destino);
+        comprobante.setSaldo(monto);
         comprobante.setFecha(LocalDate.now());
 
-        // AÑADIMOS LAS CUENTAS A LAS LISTAS DE LA TRANSFERENCIA
-        comprobante.getCuentasOrigen().add(origen);
-        comprobante.getCuentasDestino().add(destino);
+        
 
-        // Guardamos las actualizaciones y el comprobante
+        // 5. Guardamos las actualizaciones en la base de datos
         this.cuentaRepository.actualizar(origen);
         this.cuentaRepository.actualizar(destino);
         this.transferenciaRepository.crear(comprobante);
         
         System.out.println("Transferencia de $" + monto + " realizada con éxito.");
-
-
     }
 
 }
